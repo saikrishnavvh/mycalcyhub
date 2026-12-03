@@ -16,26 +16,34 @@ export function Feedback({ calculator }: { calculator: string }) {
     if (busy) return;
     setBusy(true);
     setError(false);
-    try {
-      // Send only calculator identity and path, never inputs or query parameters.
-      await submitFeedback(`${calculator} · ${window.location.pathname}`, vote,
-        followUp ? `[Follow-up comment] ${comment.trim()}` : "");
-      setRating(vote);
-      if (followUp) setCommentSent(true);
-    } catch {
-      setError(true);
-    } finally {
-      setBusy(false);
+    // Show the thanks state immediately; the request keeps running in the background.
+    setRating(vote);
+    const promise = submitFeedback(
+      `${calculator} · ${window.location.pathname}`,
+      vote,
+      followUp ? `[Follow-up comment] ${comment.trim()}` : "",
+    );
+    if (followUp) {
+      try {
+        await promise;
+        setCommentSent(true);
+      } catch {
+        setError(true);
+      } finally {
+        setBusy(false);
+      }
+    } else {
+      promise.catch(() => setError(true)).finally(() => setBusy(false));
     }
   };
 
   return (
-    <section aria-label={t("feedback.title")} className="flex flex-col gap-3 border-t border-border pt-4 print:hidden">
+    <section aria-label={t("feedback.title")} className="flex flex-col gap-3 rounded-xl border border-border bg-background/60 p-3.5 print:hidden">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm font-medium">{rating ? t("feedback.thanks") : t("feedback.question")}</p>
         <div className="flex gap-2">
-          <Button variant={rating === "up" ? "accent" : "ghost"} size="icon" aria-label={t("feedback.helpful")} aria-pressed={rating === "up"} disabled={busy || rating !== null} onClick={() => void send("up", false)}><ThumbsUp className="size-4" aria-hidden /></Button>
-          <Button variant={rating === "down" ? "accent" : "ghost"} size="icon" aria-label={t("feedback.unhelpful")} aria-pressed={rating === "down"} disabled={busy || rating !== null} onClick={() => void send("down", false)}><ThumbsDown className="size-4" aria-hidden /></Button>
+          <Button variant={rating === "up" ? "accent" : "secondary"} size="sm" aria-pressed={rating === "up"} disabled={busy || (rating !== null && !error)} onClick={() => void send("up", false)}><ThumbsUp className="size-4" aria-hidden />{t("feedback.helpful")}</Button>
+          <Button variant={rating === "down" ? "accent" : "secondary"} size="sm" aria-pressed={rating === "down"} disabled={busy || (rating !== null && !error)} onClick={() => void send("down", false)}><ThumbsDown className="size-4" aria-hidden />{t("feedback.unhelpful")}</Button>
         </div>
       </div>
       {rating && !commentSent && (

@@ -29,3 +29,14 @@ it("allows retrying a failed rating", async () => {
   await screen.findByRole("textbox");
   expect(submitFeedback).toHaveBeenCalledTimes(2);
 });
+
+it("shows thanks immediately and offers retry when the send fails", async () => {
+  vi.mocked(submitFeedback).mockRejectedValueOnce(new Error("offline"));
+  render(<Feedback calculator="Loan EMI" />);
+  fireEvent.click(screen.getByRole("button", { name: /^Helpful$/ }));
+  await screen.findByText("Thanks for your feedback!");
+  await screen.findByText("Could not send. Please try again.");
+  const button = screen.getByRole("button", { name: /^Helpful$/ });
+  expect(button).not.toBeDisabled();
+  expect(button).toHaveAttribute("aria-pressed", "true");
+});

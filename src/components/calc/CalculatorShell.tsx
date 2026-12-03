@@ -117,8 +117,10 @@ export function CalculatorShell({ calc }: { calc: CalculatorDefinition }) {
               <Button variant="ghost" size="sm" onClick={() => window.print()}><Printer className="size-4" aria-hidden />{t("shell.print")}</Button>
               <Button variant="ghost" size="sm" onClick={copyLink}><Link2 className="size-4" aria-hidden />{copied ? t("shell.copied") : t("shell.copyLink")}</Button>
             </div>
+            <div data-no-capture className="mt-3">
+              <Feedback key={calc.id} calculator={calc.name} />
+            </div>
           </Card>
-          <Feedback key={calc.id} calculator={calc.name} />
           {Charts && <Card padding="lg"><Charts input={shown.input} result={shown.result} ctx={ctx} /></Card>}
         </div>
       </div>
