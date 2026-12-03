@@ -9,6 +9,7 @@ import { useSettings } from "@/lib/settings";
 import { pushRecent } from "@/lib/storage";
 import { AdSlot } from "./AdSlot";
 import { CalculatorCard } from "./CalculatorCard";
+import { Feedback } from "./Feedback";
 
 export function CalculatorShell({ calc }: { calc: CalculatorDefinition }) {
   const { currency, numberFormat } = useSettings();
@@ -117,6 +118,7 @@ export function CalculatorShell({ calc }: { calc: CalculatorDefinition }) {
               <Button variant="ghost" size="sm" onClick={copyLink}><Link2 className="size-4" aria-hidden />{copied ? t("shell.copied") : t("shell.copyLink")}</Button>
             </div>
           </Card>
+          <Feedback key={calc.id} calculator={calc.name} />
           {Charts && <Card padding="lg"><Charts input={shown.input} result={shown.result} ctx={ctx} /></Card>}
         </div>
       </div>

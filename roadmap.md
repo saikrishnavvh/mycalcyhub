@@ -15,3 +15,5 @@
 - [ ] Favourites pinned on home; settings as bottom sheet on phones
 - [ ] Decide: home search box (spec) vs top-only search (user asked earlier) — kept top-only
 - [x] Improve left nav filter box UI
+- [x] Visitor feedback via Google Sheets
+- [ ] Confirm feedback Sheet rows and email delivery — waiting for owner confirmation; live Google POST tests timed out
