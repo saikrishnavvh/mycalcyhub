@@ -18,6 +18,7 @@ const HUE: Record<CategoryId, { marker: string; tint: string; rule: string; badg
   finance: { marker: "bg-accent", tint: "bg-accent/[0.07]", rule: "border-accent", badge: "success" },
   converters: { marker: "bg-warning", tint: "bg-warning/[0.07]", rule: "border-warning", badge: "warning" },
   "data-science": { marker: "bg-primary", tint: "bg-primary/[0.08]", rule: "border-primary", badge: "neutral" },
+  "business-marketing": { marker: "bg-foreground", tint: "bg-foreground/[0.05]", rule: "border-foreground", badge: "neutral" },
 };
 
 /** Third level: plain text, so the coloured levels above it read as the structure. */

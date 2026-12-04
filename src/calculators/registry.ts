@@ -29,6 +29,7 @@ export const categories: { id: CategoryId; name: string; description: string }[]
   { id: "finance", name: t("category.finance"), description: t("category.finance.description") },
   { id: "converters", name: t("category.converters"), description: t("category.converters.description") },
   { id: "data-science", name: t("category.dataScience"), description: t("category.dataScience.description") },
+  { id: "business-marketing", name: t("category.businessMarketing"), description: t("category.businessMarketing.description") },
 ];
 
 export const getCategory = (id: string) => categories.find((c) => c.id === id);

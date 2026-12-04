@@ -481,6 +481,8 @@
   "guide.sipLumpsum.note": "This guide explains the maths only. It is not investment advice.",
   "footer.guide": "SIP vs lumpsum guide",
   "category.dataScience": "Data Science",
-  "category.dataScience.description": "Statistics, experiments, and analytical models."
+  "category.dataScience.description": "Statistics, experiments, and analytical models.",
+  "category.businessMarketing": "Business & Marketing",
+  "category.businessMarketing.description": "Break-even planning and advertising performance metrics."
 }
 
