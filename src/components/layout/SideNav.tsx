@@ -17,7 +17,7 @@ const OPEN_KEY = "calchub:nav-open";
 const HUE: Record<CategoryId, { marker: string; tint: string; rule: string; badge: "success" | "warning" | "neutral" }> = {
   finance: { marker: "bg-accent", tint: "bg-accent/[0.07]", rule: "border-accent", badge: "success" },
   converters: { marker: "bg-warning", tint: "bg-warning/[0.07]", rule: "border-warning", badge: "warning" },
-  advanced: { marker: "bg-foreground", tint: "bg-foreground/[0.05]", rule: "border-foreground", badge: "neutral" },
+  "data-science": { marker: "bg-primary", tint: "bg-primary/[0.08]", rule: "border-primary", badge: "neutral" },
 };
 
 /** Third level: plain text, so the coloured levels above it read as the structure. */
@@ -97,7 +97,7 @@ export function SideNav({ open, onClose }: { open: boolean; onClose: () => void 
                   <Badge variant={h.badge}>{list.length}</Badge>
                 </div>
                 {expandedNow && (
-                  <div id={panelId} className="flex flex-col gap-3 pb-2 pl-4 pt-2">
+                  <div id={panelId} className="ml-5 flex flex-col gap-3 border-l border-border pl-3 pb-2 pt-2">
                     {groupBySubcategory(list).map(([sub, items]) => (
                       <div key={sub} className="flex flex-col gap-0.5">
                         {/* Level 2 — group: small caps in stone, hue dot ties it to its category */}
@@ -110,7 +110,7 @@ export function SideNav({ open, onClose }: { open: boolean; onClose: () => void 
                           return (
                             <Link key={c.id} to="/$category/$slug" params={{ category: c.category, slug: c.slug }}
                               aria-current={isActive ? "page" : undefined}
-                              className={cn(calcLink, isActive && activeCalc(h))} onClick={closeOnPhone}>{c.name}</Link>
+                              className={cn("ml-2", calcLink, isActive && activeCalc(h))} onClick={closeOnPhone}>{c.name}</Link>
                           );
                         })}
                       </div>
@@ -126,3 +126,4 @@ export function SideNav({ open, onClose }: { open: boolean; onClose: () => void 
     </>
   );
 }
+
