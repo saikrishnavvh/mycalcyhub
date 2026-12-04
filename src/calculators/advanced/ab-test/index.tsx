@@ -81,8 +81,8 @@ function Charts({ input, result, ctx }: ResultsProps<AbInput, AbResult>) {
 export const abTest: CalculatorDefinition<AbInput, AbResult> = {
   id: "ab-test",
   slug: "ab-test",
-  category: "advanced",
-  subcategory: t("ab.subcategory"),
+  category: "data-science",
+  subcategory: "Inference & experiments",
   name: t("ab.name"),
   shortDescription: t("ab.short"),
   icon: FlaskConical,
@@ -102,3 +102,4 @@ export const abTest: CalculatorDefinition<AbInput, AbResult> = {
   },
   related: ["percentage"],
 };
+
