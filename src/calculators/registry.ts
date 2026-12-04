@@ -8,6 +8,8 @@ import { unitConverters } from "./units";
 import { dateTools } from "./dates";
 import { abTest } from "./advanced/ab-test";
 import { dataScienceCalculators } from "./data-science";
+import { businessCalculators } from "./data-science/business";
+import { utilityCalculators } from "./utilities";
 
 /** THE list of calculators. Routing, home, categories, search, related links and the sitemap all read from here. */
 export const calculators: CalculatorDefinition[] = [
@@ -16,9 +18,11 @@ export const calculators: CalculatorDefinition[] = [
   ...financeMore,
   percentage,
   ...unitConverters,
+  ...utilityCalculators,
   ...dateTools,
   abTest,
   ...dataScienceCalculators,
+  ...businessCalculators,
 ];
 
 export const categories: { id: CategoryId; name: string; description: string }[] = [
