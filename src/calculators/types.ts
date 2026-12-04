@@ -3,7 +3,7 @@ import type { LucideIcon } from "lucide-react";
 import type { ZodType } from "zod";
 import type { NumberFormatId } from "@/lib/format";
 
-export type CategoryId = "finance" | "converters" | "advanced";
+export type CategoryId = "finance" | "converters" | "data-science";
 
 /** Formatting context passed to compute() and components. */
 export interface CalcContext { currency: string; numberFormat: NumberFormatId }
@@ -44,3 +44,4 @@ export interface CalculatorDefinition<I = any, R = any> {
   related: string[];
   exportRows?: (input: I, result: R) => (string | number)[][];
 }
+
