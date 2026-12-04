@@ -426,8 +426,6 @@
   "field.total": "Total price with tax",
   "field.net": "Price before tax",
   "field.tax": "GST amount",
-  "category.advanced": "Advanced",
-  "category.advanced.description": "Statistics and tools for testing and analysis.",
   "loanAdv.chart.breakup": "Where your money goes",
   "loanAdv.chart.principal": "Principal",
   "loanAdv.chart.interest": "Interest",
@@ -481,5 +479,8 @@
   "guide.sipLumpsum.try.lumpsum": "Lumpsum calculator",
   "guide.sipLumpsum.try.inflation": "Inflation calculator (see what the result is worth in today's money)",
   "guide.sipLumpsum.note": "This guide explains the maths only. It is not investment advice.",
-  "footer.guide": "SIP vs lumpsum guide"
+  "footer.guide": "SIP vs lumpsum guide",
+  "category.dataScience": "Data Science",
+  "category.dataScience.description": "Statistics, experiments, and analytical models."
 }
+
