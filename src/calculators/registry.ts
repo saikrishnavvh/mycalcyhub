@@ -7,6 +7,7 @@ import { financeMore } from "./finance-more";
 import { unitConverters } from "./units";
 import { dateTools } from "./dates";
 import { abTest } from "./advanced/ab-test";
+import { dataScienceCalculators } from "./data-science";
 
 /** THE list of calculators. Routing, home, categories, search, related links and the sitemap all read from here. */
 export const calculators: CalculatorDefinition[] = [
@@ -17,12 +18,13 @@ export const calculators: CalculatorDefinition[] = [
   ...unitConverters,
   ...dateTools,
   abTest,
+  ...dataScienceCalculators,
 ];
 
 export const categories: { id: CategoryId; name: string; description: string }[] = [
   { id: "finance", name: t("category.finance"), description: t("category.finance.description") },
   { id: "converters", name: t("category.converters"), description: t("category.converters.description") },
-  { id: "advanced", name: t("category.advanced"), description: t("category.advanced.description") },
+  { id: "data-science", name: t("category.dataScience"), description: t("category.dataScience.description") },
 ];
 
 export const getCategory = (id: string) => categories.find((c) => c.id === id);
@@ -50,3 +52,4 @@ export function searchCalculators(query: string): CalculatorDefinition[] {
 }
 
 export const calculatorPath = (c: CalculatorDefinition) => `/${c.category}/${c.slug}`;
+
