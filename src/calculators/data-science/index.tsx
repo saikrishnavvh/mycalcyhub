@@ -10,7 +10,7 @@ import type { CalculatorDefinition, InputsProps, ResultsProps } from "../types";
 
 const number = () => z.number({ invalid_type_error: t("validation.required") }).finite();
 const list = () => z.string().min(1, "Enter comma- or line-separated values");
-const parseValues = (text: string) => text.split(/[\s,;]+/).map(Number).filter(Number.isFinite);
+const parseValues = (text: string) => text.split(/[\s,;]+/).filter(Boolean).map(Number).filter(Number.isFinite);
 const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
 const median = (xs: number[]) => {
   const s = [...xs].sort((a, b) => a - b), m = Math.floor(s.length / 2);
